@@ -1,5 +1,15 @@
 # bingwu-cli
 
+## 0.7.0
+
+### Minor Changes
+
+- [#12](https://github.com/bingwu-devkit/bingwu-cli/pull/12) [`c695fde`](https://github.com/bingwu-devkit/bingwu-cli/commit/c695fde21c4620b75cef93a181af7f979e953200) Thanks [@BINGWU2003](https://github.com/BINGWU2003)! - 新增 Cookiecutter Django 模板，通过 uvx 调用官方 Cookiecutter CLI，支持交互创建和参数透传。
+
+- [#12](https://github.com/bingwu-devkit/bingwu-cli/pull/12) [`c695fde`](https://github.com/bingwu-devkit/bingwu-cli/commit/c695fde21c4620b75cef93a181af7f979e953200) Thanks [@BINGWU2003](https://github.com/BINGWU2003)! - 新增 FastAPI Boilerplate 后端模板，创建后提示按项目 README 配置环境。
+
+- [#12](https://github.com/bingwu-devkit/bingwu-cli/pull/12) [`c695fde`](https://github.com/bingwu-devkit/bingwu-cli/commit/c695fde21c4620b75cef93a181af7f979e953200) Thanks [@BINGWU2003](https://github.com/BINGWU2003)! - 新增 Full Stack FastAPI Template，创建后按项目开发指南配置环境，跳过 pnpm 安装询问。
+
 ## 0.6.1
 
 ### Patch Changes
