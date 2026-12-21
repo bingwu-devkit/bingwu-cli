@@ -29,6 +29,9 @@ describe('GitHub 统一模板配置', () => {
       'shadcn-admin',
       'full-stack-fastapi-template',
       'fastapi-boilerplate',
+      'fastapi-best-architecture',
+      'fastapi-langgraph-agent-production-ready-template',
+      'minimal-fastapi-postgres-template',
       'starter-ts',
       'cookiecutter-django',
     ])

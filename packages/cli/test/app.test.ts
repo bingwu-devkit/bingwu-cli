@@ -30,6 +30,9 @@ describe('命令与交互', () => {
   it.each([
     ['full-stack-fastapi-template', 'development.md'],
     ['fastapi-boilerplate', 'README.md'],
+    ['fastapi-langgraph-agent-production-ready-template', 'docs/getting-started.md'],
+    ['minimal-fastapi-postgres-template', 'README.md'],
+    ['fastapi-best-architecture', 'README.zh-CN.md'],
   ])('%s 使用官方开发指南，跳过 pnpm 并在创建前拒绝 --install', async (id, guide) => {
     const args = ['create', 'my-api', '-t', id]
     const create = vi.fn<typeof createProject>(async () => 'my-api')

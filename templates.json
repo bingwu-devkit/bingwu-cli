@@ -121,6 +121,30 @@
       "setupGuide": "README.md"
     },
     {
+      "id": "fastapi-best-architecture",
+      "name": "FastAPI Best Architecture",
+      "type": "github",
+      "repo": "https://github.com/fastapi-practices/fastapi-best-architecture",
+      "ref": "master",
+      "setupGuide": "README.zh-CN.md"
+    },
+    {
+      "id": "fastapi-langgraph-agent-production-ready-template",
+      "name": "FastAPI LangGraph Agent",
+      "type": "github",
+      "repo": "https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template",
+      "ref": "master",
+      "setupGuide": "docs/getting-started.md"
+    },
+    {
+      "id": "minimal-fastapi-postgres-template",
+      "name": "Minimal FastAPI Postgres Template",
+      "type": "github",
+      "repo": "https://github.com/rafsaf/minimal-fastapi-postgres-template",
+      "ref": "main",
+      "setupGuide": "README.md"
+    },
+    {
       "id": "starter-ts",
       "name": "TypeScript Library Starter",
       "type": "github",
