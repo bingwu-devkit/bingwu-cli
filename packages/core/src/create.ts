@@ -22,21 +22,31 @@ export interface CreateServices {
     options: { dir: string; registry: false; force: false; forceClean: false },
   ) => Promise<unknown>
   run: PnpmRunner
+  runUvx: (args: string[], cwd: string) => Promise<void>
 }
 
 export async function runPnpm(args: string[], cwd: string): Promise<void> {
+  await runCommand('pnpm', args, cwd)
+}
+
+async function runCommand(command: 'pnpm' | 'uvx', args: string[], cwd: string): Promise<void> {
   try {
-    await execa('pnpm', args, { cwd, stdio: 'inherit', shell: false })
+    await execa(command, args, { cwd, stdio: 'inherit', shell: false })
   } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT')
-      throw new UserError('未找到 pnpm，请先安装 pnpm 并确认它在 PATH 中。')
+      throw new UserError(
+        `未找到 ${command}，请先安装 ${command === 'uvx' ? 'uv' : 'pnpm'} 并确认它在 PATH 中。`,
+      )
     const signal = error instanceof Error && 'signal' in error ? error.signal : undefined
     const code =
       error instanceof Error && 'exitCode' in error && typeof error.exitCode === 'number'
         ? error.exitCode
         : 1
     const exitCode = signal === 'SIGINT' ? 130 : signal === 'SIGTERM' ? 143 : code
-    throw new UserError(`pnpm ${args[0] ?? ''} 执行失败（退出码 ${exitCode}）。`, exitCode || 1)
+    throw new UserError(
+      `${command} ${args[0] ?? ''} 执行失败（退出码 ${exitCode}）。`,
+      exitCode || 1,
+    )
   }
 }
 
@@ -86,20 +96,40 @@ export async function createProject(
   }
 
   const temporary = await mkdtemp(path.join(parent, '.bingwu-'))
-  const staged = path.join(temporary, 'project')
+  let staged = path.join(temporary, 'project')
   try {
-    await (services.download ?? downloadTemplate)(`github:${templateSource(template)}`, {
-      dir: staged,
-      registry: false,
-      force: false,
-      forceClean: false,
-    })
+    if (template.type === 'cookiecutter') {
+      if (extraArgs.some((arg) => arg.startsWith('-o') || arg.split('=')[0] === '--output-dir'))
+        throw new UserError('Cookiecutter 输出目录由 bingwu 管理，请使用项目目录参数。')
+      const args = [
+        'cookiecutter',
+        `https://github.com/${template.repo}`,
+        '--output-dir',
+        temporary,
+        ...extraArgs,
+      ]
+      if (services.runUvx) await services.runUvx(args, parent)
+      else await runCommand('uvx', args, parent)
+      const entries = await readdir(temporary)
+      if (entries.length !== 1)
+        throw new UserError('Cookiecutter 应生成一个项目目录，请检查模板和参数。')
+      staged = path.join(temporary, entries[0]!)
+    } else {
+      await (services.download ?? downloadTemplate)(`github:${templateSource(template)}`, {
+        dir: staged,
+        registry: false,
+        force: false,
+        forceClean: false,
+      })
+    }
     await assertGeneratedTarget(staged)
     if (await assertAvailableTarget(directory)) await rmdir(directory)
     await rename(staged, directory)
     return directory
   } catch (error) {
     if (error instanceof UserError) throw error
+    if (template.type === 'cookiecutter')
+      throw new UserError(`Cookiecutter 创建失败：${errorMessage(error)}`)
     throw new UserError(`下载 ${template.repo} 失败：${errorMessage(error)}`)
   } finally {
     await rm(temporary, { recursive: true, force: true })

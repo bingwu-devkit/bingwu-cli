@@ -27,6 +27,20 @@ const run = (args: string[], services: Parameters<typeof runCli>[1] = {}) =>
   runCli(args, { interactive: false, loadTemplates: load, write, error, ...services })
 
 describe('命令与交互', () => {
+  it.each([
+    ['full-stack-fastapi-template', 'development.md'],
+    ['fastapi-boilerplate', 'README.md'],
+  ])('%s 使用官方开发指南，跳过 pnpm 并在创建前拒绝 --install', async (id, guide) => {
+    const args = ['create', 'my-api', '-t', id]
+    const create = vi.fn<typeof createProject>(async () => 'my-api')
+    const chooseInstall = vi.fn<() => Promise<boolean>>()
+    expect(await run(args, { interactive: true, create, chooseInstall })).toBe(0)
+    expect(chooseInstall).not.toHaveBeenCalled()
+    expect(write).toHaveBeenLastCalledWith(expect.stringContaining(guide))
+    expect(await run([...args, '--install'], { create })).toBe(1)
+    expect(create).toHaveBeenCalledOnce()
+  })
+
   it('使用远程 CLI 模板创建项目，保留默认参数和透传参数边界', async () => {
     const template = {
       id: 'vite',

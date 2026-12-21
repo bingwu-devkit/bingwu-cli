@@ -109,8 +109,14 @@ describe('模板解析兼容性', () => {
     },
     { value: { ...github, name: ' ' }, message: 'name 必须是非空字符串。' },
     { value: { ...github, name: false }, message: 'name 必须是非空字符串。' },
-    { value: { ...github, type: 'other' }, message: '模板 type 必须是 github 或 cli。' },
-    { value: { id: 'id', name: 'Name' }, message: '模板 type 必须是 github 或 cli。' },
+    {
+      value: { ...github, type: 'other' },
+      message: '模板 type 必须是 github、cli 或 cookiecutter。',
+    },
+    {
+      value: { id: 'id', name: 'Name' },
+      message: '模板 type 必须是 github、cli 或 cookiecutter。',
+    },
     { value: { ...github, repo: '' }, message: 'repo 必须是非空字符串。' },
     { value: { ...github, repo: null }, message: 'repo 必须是非空字符串。' },
     { value: { ...github, ref: ' ' }, message: 'ref 必须是非空字符串。' },

@@ -27,7 +27,10 @@ describe('GitHub 统一模板配置', () => {
       'next-shadcn-dashboard-starter',
       'tanstack-start-dashboard',
       'shadcn-admin',
+      'full-stack-fastapi-template',
+      'fastapi-boilerplate',
       'starter-ts',
+      'cookiecutter-django',
     ])
     expect(fetchConfig).toHaveBeenCalledWith(
       'https://raw.githubusercontent.com/bingwu-devkit/bingwu-cli/main/templates.json',

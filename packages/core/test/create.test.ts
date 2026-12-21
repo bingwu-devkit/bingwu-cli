@@ -43,6 +43,49 @@ afterEach(async () => {
 })
 
 describe('创建项目', () => {
+  const django = {
+    id: 'cookiecutter-django',
+    name: 'Django',
+    type: 'cookiecutter',
+    repo: 'cookiecutter/cookiecutter-django',
+  } as const
+
+  it('用 uvx 调用 Cookiecutter，保留 Python 包名并将项目移到指定目录', async () => {
+    const directory = path.join(temporary, 'my-site')
+    await mkdir(directory)
+    const extraArgs = ['--no-input', 'project_slug=my_site']
+    const runUvx = async (args: string[], cwd: string) => {
+      expect(cwd).toBe(temporary)
+      const output = args[3]!
+      expect(args).toEqual([
+        'cookiecutter',
+        'https://github.com/cookiecutter/cookiecutter-django',
+        '--output-dir',
+        output,
+        ...extraArgs,
+      ])
+      await mkdir(path.join(output, 'my_site', 'my_site'), { recursive: true })
+      await writeFile(path.join(output, 'my_site', 'manage.py'), 'django')
+    }
+    await expect(
+      createProject({ template: django, directory, extraArgs }, { runUvx }),
+    ).resolves.toBe(directory)
+    expect(await readdir(temporary)).toEqual(['my-site'])
+    expect(await readdir(directory)).toEqual(['manage.py', 'my_site'])
+  })
+
+  it.each(['-o', '--output-dir=other'])('拒绝覆盖 Cookiecutter 输出位置 %s', async (arg) => {
+    const runUvx = vi.fn<() => Promise<void>>()
+    await expect(
+      createProject(
+        { template: django, directory: path.join(temporary, 'site'), extraArgs: [arg] },
+        { runUvx },
+      ),
+    ).rejects.toThrow('输出目录')
+    expect(runUvx).not.toHaveBeenCalled()
+    expect(await readdir(temporary)).toEqual([])
+  })
+
   it('暂存仓库，保留原始文件，成功后放入空目录并清理暂存目录', async () => {
     const target = path.join(temporary, 'my app')
     await mkdir(target)

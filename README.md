@@ -1,6 +1,6 @@
 # bingwu CLI
 
-个人项目创建 CLI：从 GitHub 上统一维护的模板配置读取仓库模板和第三方 npm 脚手架，通过一个命令快速创建项目。
+个人项目创建 CLI：从 GitHub 上统一维护的模板配置读取仓库模板和第三方脚手架，通过一个命令快速创建项目。
 
 ## 安装与使用
 
@@ -60,6 +60,7 @@ bingwu list
 | `fumadocs`                        | npm 脚手架 | [fuma-nama/fumadocs](https://github.com/fuma-nama/fumadocs)                                               |
 | `unibest`                         | npm 脚手架 | [feige996/unibest](https://github.com/feige996/unibest)                                                   |
 | `skyroc`                          | npm 脚手架 | [Ohh-889/skyroc](https://github.com/Ohh-889/skyroc)                                                       |
+| `cookiecutter-django`             | Python CLI | [cookiecutter/cookiecutter-django](https://github.com/cookiecutter/cookiecutter-django)                   |
 | `shadcn-react-template`           | GitHub     | [bingwu-templates/shadcn-react-template](https://github.com/bingwu-templates/shadcn-react-template)       |
 | `shadcn-vue-admin`                | GitHub     | [Whbbit1999/shadcn-vue-admin](https://github.com/Whbbit1999/shadcn-vue-admin)                             |
 | `pure-admin-thin`                 | GitHub     | [bingwu-templates/pure-admin-thin](https://github.com/bingwu-templates/pure-admin-thin)                   |
@@ -69,6 +70,8 @@ bingwu list
 | `next-shadcn-dashboard-starter`   | GitHub     | [Kiranism/next-shadcn-dashboard-starter](https://github.com/Kiranism/next-shadcn-dashboard-starter)       |
 | `tanstack-start-dashboard`        | GitHub     | [Kiranism/tanstack-start-dashboard](https://github.com/Kiranism/tanstack-start-dashboard)                 |
 | `shadcn-admin`                    | GitHub     | [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin)                                         |
+| `full-stack-fastapi-template`     | GitHub     | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template)             |
+| `fastapi-boilerplate`             | GitHub     | [benavlabs/FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate)                         |
 | `starter-ts`                      | GitHub     | [bingwu-templates/starter-ts](https://github.com/bingwu-templates/starter-ts)                             |
 
 Electron Vite 模板运行 `pnpm dlx @quick-start/create-electron@latest <项目目录>`，保留官方的框架、TypeScript、更新插件和下载镜像选择。仓库：[alex8088/electron-vite](https://github.com/alex8088/electron-vite)。
@@ -80,6 +83,12 @@ Fumadocs 模板运行 `pnpm dlx create-fumadocs-app@latest <项目目录>`，保
 unibest 模板运行 `pnpm dlx create-unibest@latest <项目目录>`，保留官方的平台、UI 库、登录策略和多语言等配置选择，用于创建 uni-app 项目。仓库：[feige996/unibest](https://github.com/feige996/unibest)。
 
 Skyroc 模板运行 `pnpm dlx create-skyroc@latest <项目目录>`，默认生成独立的 Admin 项目。通过 `-- --template expo` 可生成 Expo 项目。[官方 CLI 文档](https://github.com/Ohh-889/skyroc/tree/master/packages/@core/create-skyroc)
+
+[FastAPI Boilerplate](https://github.com/benavlabs/FastAPI-boilerplate) 下载 `main` 分支的完整后端项目，包含 FastAPI、SQLAlchemy、PostgreSQL 和 Redis。进入项目目录后运行 `uv sync --all-packages --all-extras` 安装依赖，再按项目 `README.md` 的 Quickstart 使用内置 `bp` 命令生成部署配置并设置环境变量。
+
+[Full Stack FastAPI Template](https://github.com/fastapi/full-stack-fastapi-template) 下载官方 `master` 分支的完整源码，包含 FastAPI 后端、React 前端和 PostgreSQL 配置。创建后按项目中的 `development.md` 配置环境并启动服务。
+
+[Cookiecutter Django](https://github.com/cookiecutter/cookiecutter-django) 需要 Git 和 [uv](https://docs.astral.sh/uv/)。bingwu 通过 `uvx cookiecutter https://github.com/cookiecutter/cookiecutter-django` 启动官方问答。按提示填写项目名和 Python 包名（`project_slug`），也可通过 `--` 传入 `--no-input` 和模板变量。bingwu 将生成的项目移到指定目录，例如目录 `my-site` 可使用包名 `my_site`。输出目录由 bingwu 管理，不支持透传 `-o` 或 `--output-dir`。
 
 Shadcn React Template 下载 [bingwu-templates/shadcn-react-template](https://github.com/bingwu-templates/shadcn-react-template) 的完整仓库源码作为项目起点，保留原始包名、许可证和其他文件，不携带 Git 历史。
 
@@ -103,6 +112,7 @@ bingwu create my-forge-app -t electron-forge
 bingwu create my-docs -t fumadocs
 bingwu create my-uniapp -t unibest
 bingwu create my-skyroc -t skyroc
+bingwu create my-site -t cookiecutter-django
 bingwu create my-admin -t shadcn-react-template
 bingwu create my-vue-admin -t shadcn-vue-admin
 bingwu create my-pure-admin -t pure-admin-thin
@@ -112,10 +122,13 @@ bingwu create my-next-admin -t next-shadcn-admin-dashboard
 bingwu create my-next-dashboard -t next-shadcn-dashboard-starter
 bingwu create my-tanstack-dashboard -t tanstack-start-dashboard
 bingwu create my-shadcn-admin -t shadcn-admin
+bingwu create my-api -t full-stack-fastapi-template
+bingwu create my-backend -t fastapi-boilerplate
 bingwu create my-library -t starter-ts
 bingwu create my-app -t electron-vite -- --template vue-ts
 bingwu create my-forge-app -t electron-forge -- --template=vite --typescript --package-manager=pnpm
 bingwu create my-skyroc-app -t skyroc -- --template expo
+bingwu create my-site -t cookiecutter-django -- --no-input project_slug=my_site
 bingwu create my-admin -t shadcn-react-template --install
 bingwu create my-admin -t shadcn-react-template --no-install
 ```
@@ -124,7 +137,7 @@ bingwu create my-admin -t shadcn-react-template --no-install
 
 交互选择模板时，当前高亮项旁会显示完整的 GitHub 仓库地址，方向键切换模板时地址随之更新。所有仓库地址统一维护在 `templates.json` 的 `repo` 字段中，官方交互脚手架也使用同一字段；CLI 不按包名推断地址。未配置 `repo` 的旧脚手架模板保留“ID · 类型”提示。
 
-GitHub 模板下载完成后，交互模式会询问是否运行 `pnpm install`，默认不安装。`--install` 明确安装，`--no-install` 跳过询问；非交互模式默认不安装。安装失败时保留已创建的项目文件。
+未配置 `setupGuide` 的 GitHub 模板下载完成后，交互模式会询问是否运行 `pnpm install`，默认不安装。`--install` 明确安装，`--no-install` 跳过询问；非交互模式默认不安装。安装失败时保留已创建的项目文件。
 
 第三方 CLI 继承终端输入输出，在目标父目录运行。`--` 后的参数追加到模板配置的默认参数之后；安装选项只用于 GitHub 模板，第三方脚手架保留自身流程。
 
@@ -248,15 +261,43 @@ bingwu list
       "ref": "main"
     },
     {
+      "id": "full-stack-fastapi-template",
+      "name": "Full Stack FastAPI Template",
+      "type": "github",
+      "repo": "https://github.com/fastapi/full-stack-fastapi-template",
+      "ref": "master",
+      "setupGuide": "development.md"
+    },
+    {
+      "id": "fastapi-boilerplate",
+      "name": "FastAPI Boilerplate",
+      "type": "github",
+      "repo": "https://github.com/benavlabs/FastAPI-boilerplate",
+      "ref": "main",
+      "setupGuide": "README.md"
+    },
+    {
       "id": "starter-ts",
       "name": "TypeScript Library Starter",
       "type": "github",
       "repo": "https://github.com/bingwu-templates/starter-ts",
       "ref": "main"
     }
+  ],
+  "cookiecutterTemplates": [
+    {
+      "id": "cookiecutter-django",
+      "name": "Cookiecutter Django（官方交互）",
+      "type": "cookiecutter",
+      "repo": "https://github.com/cookiecutter/cookiecutter-django"
+    }
   ]
 }
 ```
+
+GitHub 模板可通过 `setupGuide` 指定项目内的开发指南。配置后跳过 pnpm 安装询问，创建完成时提示阅读该文件，不支持 `--install`。
+
+Cookiecutter 模板放在顶层 `cookiecutterTemplates` 数组中，`type` 为 `cookiecutter`，`repo` 指定要生成项目的仓库。旧版 CLI 会忽略这个数组，升级后才能使用新模板。
 
 所有模板的 `repo` 统一填写完整 GitHub 仓库地址，例如 `https://github.com/alex8088/electron-vite`，同时兼容旧的 `owner/repo` 写法。解析时会规范化仓库地址，交互界面显示完整链接，下载逻辑保持兼容。GitHub 模板的 `ref`、`subdir` 可选，省略 `ref` 时使用下载工具的默认 ref。CLI 模板通过 `package` 和 `args` 配置脚手架；包名未指定版本时使用 `latest`，创建时将 `args` 中的 `{projectDir}` 替换成目标目录名称，各参数保持独立。CLI 模板的 `repo` 可选，仅用于交互展示，不影响 npm 包来源、执行参数或 `bingwu list` 输出。配置版本保持 `1`，旧配置无需补充 `repo`。
 
@@ -291,7 +332,7 @@ packages/
 
 沿用 pnpm workspace、Turborepo、Oxlint、Oxfmt 和 Changesets。CI 覆盖 Windows / Ubuntu 与 Node.js 22 / 24。
 
-统一使用 pnpm，支持公开 GitHub 仓库和 npm 脚手架模板。
+统一使用 pnpm，支持公开 GitHub 仓库、npm 脚手架和 Cookiecutter 模板。
 
 ## 发布
 

@@ -16,6 +16,7 @@ export interface GithubTemplate extends TemplateBase {
   repo: string
   ref?: string
   subdir?: string
+  setupGuide?: string
 }
 
 export interface CliTemplate extends TemplateBase {
@@ -25,7 +26,12 @@ export interface CliTemplate extends TemplateBase {
   repo?: string
 }
 
-export type Template = GithubTemplate | CliTemplate
+export interface CookiecutterTemplate extends TemplateBase {
+  type: 'cookiecutter'
+  repo: string
+}
+
+export type Template = GithubTemplate | CliTemplate | CookiecutterTemplate
 
 export interface TemplateConfig {
   version: 1
@@ -110,6 +116,7 @@ const githubTemplateSchema = z
     ref: stringFieldSchema('ref')
       .refine((ref) => !/[\s#?]/.test(ref), { error: 'ref 不能包含空白、# 或 ?。' })
       .optional(),
+    setupGuide: stringFieldSchema('setupGuide').optional(),
     subdir: stringFieldSchema('subdir')
       .refine(
         (subdir) =>
@@ -120,11 +127,17 @@ const githubTemplateSchema = z
       )
       .optional(),
   })
-  .transform(({ ref, subdir, ...template }): GithubTemplate => ({
+  .transform(({ ref, subdir, setupGuide, ...template }): GithubTemplate => ({
     ...template,
+    ...(setupGuide !== undefined ? { setupGuide } : {}),
     ...(ref !== undefined ? { ref } : {}),
     ...(subdir !== undefined ? { subdir } : {}),
   }))
+const cookiecutterTemplateSchema = z.object({
+  ...baseShape,
+  type: z.literal('cookiecutter'),
+  repo: stringFieldSchema('repo').pipe(githubRepoSchema),
+})
 const cliTemplateSchema = z
   .object({
     ...baseShape,
@@ -142,13 +155,19 @@ const cliTemplateSchema = z
   }))
 // Validate common fields before selecting a template type, matching existing errors.
 const templateSchema = z.looseObject(baseShape, { error: objectError }).pipe(
-  z.discriminatedUnion('type', [githubTemplateSchema, cliTemplateSchema], {
-    error: '模板 type 必须是 github 或 cli。',
-  }),
+  z.discriminatedUnion(
+    'type',
+    [githubTemplateSchema, cliTemplateSchema, cookiecutterTemplateSchema],
+    {
+      error: '模板 type 必须是 github、cli 或 cookiecutter。',
+    },
+  ),
 )
 const configSchema = z.object(
   {
     version: z.literal(1, { error: '不支持此配置版本，当前仅支持 version: 1。' }),
+    // Older clients reject unknown types in templates but ignore additional fields.
+    cookiecutterTemplates: z.array(cookiecutterTemplateSchema).default([]),
     templates: z.array(templateSchema, { error: 'templates 必须是数组。' }),
   },
   { error: objectError },
@@ -171,7 +190,8 @@ export function parseTemplate(value: unknown): Template {
 }
 
 export function parseConfig(value: unknown): TemplateConfig {
-  const { templates } = parseWithSchema(configSchema, value)
+  const { templates, cookiecutterTemplates } = parseWithSchema(configSchema, value)
+  templates.push(...cookiecutterTemplates)
   const ids = new Set<string>()
   for (const template of templates) {
     if (ids.has(template.id)) throw new UserError(`模板 ID 重复：${template.id}。`)
@@ -184,6 +204,7 @@ export function parseConfig(value: unknown): TemplateConfig {
 export const builtinTemplates: readonly Template[] = parseConfig(templateConfig).templates
 
 export function templateSource(template: Template): string {
+  if (template.type === 'cookiecutter') return template.repo
   return template.type === 'cli'
     ? template.package
     : `${template.repo}${template.subdir ? `/${template.subdir}` : ''}${template.ref ? `#${template.ref}` : ''}`
