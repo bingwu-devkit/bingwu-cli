@@ -28,7 +28,7 @@ npm 包名为 `bingwu-cli`，命令名为 `bingwu`。
 
 ## 创建项目
 
-模板由 [bingwu-devkit/bingwu-cli 的 templates.json](https://github.com/bingwu-devkit/bingwu-cli/blob/main/templates.json) 统一维护。列表和创建命令每次读取 `main` 分支的配置，当前包含 Electron Vite、Electron Forge、Fumadocs、unibest、Skyroc、Cookiecutter Django、Shadcn React Template、Shadcn Vue Admin、Pure Admin Thin、Art Design Pro Thin、TanStack Shadcn Admin Dashboard、Next Shadcn Admin Dashboard、Next Shadcn Dashboard Starter、TanStack Start Dashboard、Shadcn Admin、Full Stack FastAPI Template、FastAPI Boilerplate 和 TypeScript Library Starter：
+模板由 [bingwu-devkit/bingwu-cli 的 templates.json](https://github.com/bingwu-devkit/bingwu-cli/blob/main/templates.json) 统一维护。列表和创建命令每次读取 `main` 分支的配置，当前包含 Electron Vite、Electron Forge、Fumadocs、unibest、Skyroc、Cookiecutter Django、Shadcn React Template、Shadcn Vue Admin、Pure Admin Thin、Art Design Pro Thin、TanStack Shadcn Admin Dashboard、Next Shadcn Admin Dashboard、Next Shadcn Dashboard Starter、TanStack Start Dashboard、Shadcn Admin、Full Stack FastAPI Template、FastAPI Boilerplate、FastAPI Best Architecture、FastAPI LangGraph Agent、Minimal FastAPI Postgres Template 和 TypeScript Library Starter：
 
 ```bash
 bingwu list
@@ -49,6 +49,9 @@ bingwu create my-tanstack-dashboard -t tanstack-start-dashboard
 bingwu create my-shadcn-admin -t shadcn-admin
 bingwu create my-api -t full-stack-fastapi-template
 bingwu create my-backend -t fastapi-boilerplate
+bingwu create my-fba -t fastapi-best-architecture
+bingwu create my-agent -t fastapi-langgraph-agent-production-ready-template
+bingwu create my-api-pg -t minimal-fastapi-postgres-template
 bingwu create my-library -t starter-ts
 bingwu create my-admin -t shadcn-react-template --install
 ```
@@ -69,6 +72,12 @@ bingwu create my-site -t cookiecutter-django -- --no-input project_slug=my_site
 Electron Forge 使用官方 `create-electron-app@latest` 脚手架，保留包管理器、构建工具、语言和 Electron 版本等交互选择，依赖安装及 Git 初始化由官方脚手架处理。传入选项时按官方规则处理交互和默认值；使用 pnpm 时，在生成项目的 `.npmrc` 中设置 `node-linker=hoisted`。详见[官方文档](https://www.electronforge.io/)。
 
 unibest 使用官方 `create-unibest@latest` 脚手架，保留平台、UI 库、登录策略和多语言等配置选择。详见[官方快速开始](https://unibest.tech/base/2-start)。
+
+[Minimal FastAPI Postgres Template](https://github.com/rafsaf/minimal-fastapi-postgres-template) 下载 `main` 分支的 FastAPI 和 PostgreSQL 后端项目。进入项目目录后运行 `uv sync` 安装依赖，再按项目中的 `README.md` 启动服务。
+
+[FastAPI LangGraph Agent](https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template) 下载 `master` 分支的完整项目，使用 FastAPI 提供 LangGraph 智能体接口。创建后按项目中的 `docs/getting-started.md` 安装依赖、配置模型服务和 PostgreSQL。
+
+[FastAPI Best Architecture](https://github.com/fastapi-practices/fastapi-best-architecture) 下载 `master` 分支的完整后端项目。创建后查看项目中的 `README.zh-CN.md`，按[官方快速开始](https://docs.fba.wu-clan.cc/backend/summary/quick-start) 配置 PostgreSQL 和 Redis，再运行项目自带的 `fba` 命令完成初始化。
 
 [FastAPI Boilerplate](https://github.com/benavlabs/FastAPI-boilerplate) 下载 `main` 分支的完整后端项目，包含 FastAPI、SQLAlchemy、PostgreSQL 和 Redis。进入项目目录后运行 `uv sync --all-packages --all-extras` 安装依赖，再按项目 `README.md` 的 Quickstart 使用内置 `bp` 命令生成部署配置并设置环境变量。
 

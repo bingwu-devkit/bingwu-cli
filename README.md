@@ -53,26 +53,29 @@ bingwu list
 
 模板统一维护在本仓库 `main` 分支根目录的 [templates.json](./templates.json)。`bingwu list`、`bingwu create` 和无参数交互每次都会读取远程配置，以下为当前模板：
 
-| ID                                | 类型       | GitHub 仓库                                                                                               |
-| --------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------- |
-| `electron-vite`                   | npm 脚手架 | [alex8088/electron-vite](https://github.com/alex8088/electron-vite)                                       |
-| `electron-forge`                  | npm 脚手架 | [electron/forge](https://github.com/electron/forge)                                                       |
-| `fumadocs`                        | npm 脚手架 | [fuma-nama/fumadocs](https://github.com/fuma-nama/fumadocs)                                               |
-| `unibest`                         | npm 脚手架 | [feige996/unibest](https://github.com/feige996/unibest)                                                   |
-| `skyroc`                          | npm 脚手架 | [Ohh-889/skyroc](https://github.com/Ohh-889/skyroc)                                                       |
-| `cookiecutter-django`             | Python CLI | [cookiecutter/cookiecutter-django](https://github.com/cookiecutter/cookiecutter-django)                   |
-| `shadcn-react-template`           | GitHub     | [bingwu-templates/shadcn-react-template](https://github.com/bingwu-templates/shadcn-react-template)       |
-| `shadcn-vue-admin`                | GitHub     | [Whbbit1999/shadcn-vue-admin](https://github.com/Whbbit1999/shadcn-vue-admin)                             |
-| `pure-admin-thin`                 | GitHub     | [bingwu-templates/pure-admin-thin](https://github.com/bingwu-templates/pure-admin-thin)                   |
-| `art-design-pro-thin`             | GitHub     | [bingwu-templates/art-design-pro-thin](https://github.com/bingwu-templates/art-design-pro-thin)           |
-| `tanstack-shadcn-admin-dashboard` | GitHub     | [arhamkhnz/tanstack-shadcn-admin-dashboard](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard) |
-| `next-shadcn-admin-dashboard`     | GitHub     | [arhamkhnz/next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard)         |
-| `next-shadcn-dashboard-starter`   | GitHub     | [Kiranism/next-shadcn-dashboard-starter](https://github.com/Kiranism/next-shadcn-dashboard-starter)       |
-| `tanstack-start-dashboard`        | GitHub     | [Kiranism/tanstack-start-dashboard](https://github.com/Kiranism/tanstack-start-dashboard)                 |
-| `shadcn-admin`                    | GitHub     | [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin)                                         |
-| `full-stack-fastapi-template`     | GitHub     | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template)             |
-| `fastapi-boilerplate`             | GitHub     | [benavlabs/FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate)                         |
-| `starter-ts`                      | GitHub     | [bingwu-templates/starter-ts](https://github.com/bingwu-templates/starter-ts)                             |
+| ID                                                  | 类型       | GitHub 仓库                                                                                                                                   |
+| --------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `electron-vite`                                     | npm 脚手架 | [alex8088/electron-vite](https://github.com/alex8088/electron-vite)                                                                           |
+| `electron-forge`                                    | npm 脚手架 | [electron/forge](https://github.com/electron/forge)                                                                                           |
+| `fumadocs`                                          | npm 脚手架 | [fuma-nama/fumadocs](https://github.com/fuma-nama/fumadocs)                                                                                   |
+| `unibest`                                           | npm 脚手架 | [feige996/unibest](https://github.com/feige996/unibest)                                                                                       |
+| `skyroc`                                            | npm 脚手架 | [Ohh-889/skyroc](https://github.com/Ohh-889/skyroc)                                                                                           |
+| `cookiecutter-django`                               | Python CLI | [cookiecutter/cookiecutter-django](https://github.com/cookiecutter/cookiecutter-django)                                                       |
+| `shadcn-react-template`                             | GitHub     | [bingwu-templates/shadcn-react-template](https://github.com/bingwu-templates/shadcn-react-template)                                           |
+| `shadcn-vue-admin`                                  | GitHub     | [Whbbit1999/shadcn-vue-admin](https://github.com/Whbbit1999/shadcn-vue-admin)                                                                 |
+| `pure-admin-thin`                                   | GitHub     | [bingwu-templates/pure-admin-thin](https://github.com/bingwu-templates/pure-admin-thin)                                                       |
+| `art-design-pro-thin`                               | GitHub     | [bingwu-templates/art-design-pro-thin](https://github.com/bingwu-templates/art-design-pro-thin)                                               |
+| `tanstack-shadcn-admin-dashboard`                   | GitHub     | [arhamkhnz/tanstack-shadcn-admin-dashboard](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard)                                     |
+| `next-shadcn-admin-dashboard`                       | GitHub     | [arhamkhnz/next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard)                                             |
+| `next-shadcn-dashboard-starter`                     | GitHub     | [Kiranism/next-shadcn-dashboard-starter](https://github.com/Kiranism/next-shadcn-dashboard-starter)                                           |
+| `tanstack-start-dashboard`                          | GitHub     | [Kiranism/tanstack-start-dashboard](https://github.com/Kiranism/tanstack-start-dashboard)                                                     |
+| `shadcn-admin`                                      | GitHub     | [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin)                                                                             |
+| `full-stack-fastapi-template`                       | GitHub     | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template)                                                 |
+| `fastapi-boilerplate`                               | GitHub     | [benavlabs/FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate)                                                             |
+| `fastapi-best-architecture`                         | GitHub     | [fastapi-practices/fastapi-best-architecture](https://github.com/fastapi-practices/fastapi-best-architecture)                                 |
+| `fastapi-langgraph-agent-production-ready-template` | GitHub     | [wassim249/fastapi-langgraph-agent-production-ready-template](https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template) |
+| `minimal-fastapi-postgres-template`                 | GitHub     | [rafsaf/minimal-fastapi-postgres-template](https://github.com/rafsaf/minimal-fastapi-postgres-template)                                       |
+| `starter-ts`                                        | GitHub     | [bingwu-templates/starter-ts](https://github.com/bingwu-templates/starter-ts)                                                                 |
 
 Electron Vite 模板运行 `pnpm dlx @quick-start/create-electron@latest <项目目录>`，保留官方的框架、TypeScript、更新插件和下载镜像选择。仓库：[alex8088/electron-vite](https://github.com/alex8088/electron-vite)。
 
@@ -83,6 +86,12 @@ Fumadocs 模板运行 `pnpm dlx create-fumadocs-app@latest <项目目录>`，保
 unibest 模板运行 `pnpm dlx create-unibest@latest <项目目录>`，保留官方的平台、UI 库、登录策略和多语言等配置选择，用于创建 uni-app 项目。仓库：[feige996/unibest](https://github.com/feige996/unibest)。
 
 Skyroc 模板运行 `pnpm dlx create-skyroc@latest <项目目录>`，默认生成独立的 Admin 项目。通过 `-- --template expo` 可生成 Expo 项目。[官方 CLI 文档](https://github.com/Ohh-889/skyroc/tree/master/packages/@core/create-skyroc)
+
+[Minimal FastAPI Postgres Template](https://github.com/rafsaf/minimal-fastapi-postgres-template) 下载 `main` 分支的 FastAPI 和 PostgreSQL 后端项目。进入项目目录后运行 `uv sync` 安装依赖，再按项目中的 `README.md` 启动服务。
+
+[FastAPI LangGraph Agent](https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template) 下载 `master` 分支的完整项目，使用 FastAPI 提供 LangGraph 智能体接口。创建后按项目中的 `docs/getting-started.md` 安装依赖、配置模型服务和 PostgreSQL。
+
+[FastAPI Best Architecture](https://github.com/fastapi-practices/fastapi-best-architecture) 下载 `master` 分支的完整后端项目。创建后查看项目中的 `README.zh-CN.md`，按[官方快速开始](https://docs.fba.wu-clan.cc/backend/summary/quick-start) 配置 PostgreSQL 和 Redis，再运行项目自带的 `fba` 命令完成初始化。
 
 [FastAPI Boilerplate](https://github.com/benavlabs/FastAPI-boilerplate) 下载 `main` 分支的完整后端项目，包含 FastAPI、SQLAlchemy、PostgreSQL 和 Redis。进入项目目录后运行 `uv sync --all-packages --all-extras` 安装依赖，再按项目 `README.md` 的 Quickstart 使用内置 `bp` 命令生成部署配置并设置环境变量。
 
@@ -124,6 +133,9 @@ bingwu create my-tanstack-dashboard -t tanstack-start-dashboard
 bingwu create my-shadcn-admin -t shadcn-admin
 bingwu create my-api -t full-stack-fastapi-template
 bingwu create my-backend -t fastapi-boilerplate
+bingwu create my-fba -t fastapi-best-architecture
+bingwu create my-agent -t fastapi-langgraph-agent-production-ready-template
+bingwu create my-api-pg -t minimal-fastapi-postgres-template
 bingwu create my-library -t starter-ts
 bingwu create my-app -t electron-vite -- --template vue-ts
 bingwu create my-forge-app -t electron-forge -- --template=vite --typescript --package-manager=pnpm
@@ -273,6 +285,30 @@ bingwu list
       "name": "FastAPI Boilerplate",
       "type": "github",
       "repo": "https://github.com/benavlabs/FastAPI-boilerplate",
+      "ref": "main",
+      "setupGuide": "README.md"
+    },
+    {
+      "id": "fastapi-best-architecture",
+      "name": "FastAPI Best Architecture",
+      "type": "github",
+      "repo": "https://github.com/fastapi-practices/fastapi-best-architecture",
+      "ref": "master",
+      "setupGuide": "README.zh-CN.md"
+    },
+    {
+      "id": "fastapi-langgraph-agent-production-ready-template",
+      "name": "FastAPI LangGraph Agent",
+      "type": "github",
+      "repo": "https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template",
+      "ref": "master",
+      "setupGuide": "docs/getting-started.md"
+    },
+    {
+      "id": "minimal-fastapi-postgres-template",
+      "name": "Minimal FastAPI Postgres Template",
+      "type": "github",
+      "repo": "https://github.com/rafsaf/minimal-fastapi-postgres-template",
       "ref": "main",
       "setupGuide": "README.md"
     },

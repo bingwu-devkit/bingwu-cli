@@ -151,6 +151,11 @@ console.log(JSON.stringify({ count: builtinTemplates.length, load: typeof loadTe
     expect(list.stdout).toContain('Whbbit1999/shadcn-vue-admin#main')
     expect(list.stdout).toContain('fastapi/full-stack-fastapi-template#master')
     expect(list.stdout).toContain('benavlabs/FastAPI-boilerplate#main')
+    expect(list.stdout).toContain(
+      'wassim249/fastapi-langgraph-agent-production-ready-template#master',
+    )
+    expect(list.stdout).toContain('fastapi-practices/fastapi-best-architecture#master')
+    expect(list.stdout).toContain('rafsaf/minimal-fastapi-postgres-template#main')
     expect(list.stdout).toContain('bingwu-templates/starter-ts#main')
   })
 
