@@ -1,5 +1,15 @@
 # bingwu-cli
 
+## 0.8.0
+
+### Minor Changes
+
+- [#14](https://github.com/bingwu-devkit/bingwu-cli/pull/14) [`c3db9f3`](https://github.com/bingwu-devkit/bingwu-cli/commit/c3db9f398b821f9bef42ae70f2fe45af3f805752) Thanks [@BINGWU2003](https://github.com/BINGWU2003)! - 新增 FastAPI Best Architecture 后端模板，创建后提示查看中文项目说明。
+
+- [#14](https://github.com/bingwu-devkit/bingwu-cli/pull/14) [`c3db9f3`](https://github.com/bingwu-devkit/bingwu-cli/commit/c3db9f398b821f9bef42ae70f2fe45af3f805752) Thanks [@BINGWU2003](https://github.com/BINGWU2003)! - 新增 FastAPI LangGraph Agent 模板，创建后提示查看项目入门指南。
+
+- [#14](https://github.com/bingwu-devkit/bingwu-cli/pull/14) [`c3db9f3`](https://github.com/bingwu-devkit/bingwu-cli/commit/c3db9f398b821f9bef42ae70f2fe45af3f805752) Thanks [@BINGWU2003](https://github.com/BINGWU2003)! - 新增 Minimal FastAPI Postgres Template，创建后提示按项目 README 配置环境。
+
 ## 0.7.0
 
 ### Minor Changes
