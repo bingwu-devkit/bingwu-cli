@@ -108,10 +108,12 @@ export async function runCli(
     const id = flags.template ?? (await services.chooseTemplate(templates))
     const template = templates.find((item) => item.id === id)
     if (!template) throw new UserError(`未找到模板：${id}。使用 bingwu list 查看模板。`)
-    if (template.type === 'cli' && flags.install !== undefined)
+    if (template.type !== 'github' && flags.install !== undefined)
       throw new UserError(
         '--install 和 --no-install 仅用于 GitHub 模板；第三方脚手架保留自身流程。',
       )
+    if (template.type === 'github' && template.setupGuide && flags.install)
+      throw new UserError(`该模板不支持 --install，请按项目中的 ${template.setupGuide} 安装依赖。`)
     const target = providedDirectory || (await services.chooseDirectory())
     const validatedDirectory = projectDirectorySchema.safeParse(target)
     if (!validatedDirectory.success)
@@ -120,6 +122,10 @@ export async function runCli(
     const result = await services.create({ template, directory: target, extraArgs })
     services.write(`项目文件已创建：${result}`)
     if (template.type === 'github') {
+      if (template.setupGuide) {
+        services.write(`请按项目中的 ${template.setupGuide} 配置环境并启动服务。`)
+        return
+      }
       const shouldInstall =
         flags.install ?? (services.interactive ? await services.chooseInstall() : false)
       if (shouldInstall) await services.install(result)

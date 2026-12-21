@@ -105,11 +105,35 @@
       "ref": "main"
     },
     {
+      "id": "full-stack-fastapi-template",
+      "name": "Full Stack FastAPI Template",
+      "type": "github",
+      "repo": "https://github.com/fastapi/full-stack-fastapi-template",
+      "ref": "master",
+      "setupGuide": "development.md"
+    },
+    {
+      "id": "fastapi-boilerplate",
+      "name": "FastAPI Boilerplate",
+      "type": "github",
+      "repo": "https://github.com/benavlabs/FastAPI-boilerplate",
+      "ref": "main",
+      "setupGuide": "README.md"
+    },
+    {
       "id": "starter-ts",
       "name": "TypeScript Library Starter",
       "type": "github",
       "repo": "https://github.com/bingwu-templates/starter-ts",
       "ref": "main"
+    }
+  ],
+  "cookiecutterTemplates": [
+    {
+      "id": "cookiecutter-django",
+      "name": "Cookiecutter Django（官方交互）",
+      "type": "cookiecutter",
+      "repo": "https://github.com/cookiecutter/cookiecutter-django"
     }
   ]
 }

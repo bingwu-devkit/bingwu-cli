@@ -107,6 +107,9 @@ describe('构建后的命令', () => {
       { cwd: standalone },
     )
     expect(list.stdout).toContain('electron-vite')
+    expect(list.stdout).toContain(
+      'cookiecutter-django\tCookiecutter Django（官方交互）\tcookiecutter\tcookiecutter/cookiecutter-django',
+    )
     const imported = await execa(
       process.execPath,
       [
@@ -140,9 +143,14 @@ console.log(JSON.stringify({ count: builtinTemplates.length, load: typeof loadTe
     const list = await run(['list'])
     expect(list.exitCode).toBe(0)
     expect(list.stdout).toContain('electron-vite')
+    expect(list.stdout).toContain(
+      'cookiecutter-django\tCookiecutter Django（官方交互）\tcookiecutter\tcookiecutter/cookiecutter-django',
+    )
     expect(list.stdout).toContain('skyroc\tSkyroc（官方交互）\tcli\tcreate-skyroc@latest')
     expect(list.stdout).toContain('bingwu-templates/shadcn-react-template#main')
     expect(list.stdout).toContain('Whbbit1999/shadcn-vue-admin#main')
+    expect(list.stdout).toContain('fastapi/full-stack-fastapi-template#master')
+    expect(list.stdout).toContain('benavlabs/FastAPI-boilerplate#main')
     expect(list.stdout).toContain('bingwu-templates/starter-ts#main')
   })
 
