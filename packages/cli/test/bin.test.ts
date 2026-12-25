@@ -157,6 +157,7 @@ console.log(JSON.stringify({ count: builtinTemplates.length, load: typeof loadTe
     expect(list.stdout).toContain('fastapi-practices/fastapi-best-architecture#master')
     expect(list.stdout).toContain('rafsaf/minimal-fastapi-postgres-template#main')
     expect(list.stdout).toContain('bingwu-templates/starter-ts#main')
+    expect(list.stdout).toContain('antfu/starter-vscode#main')
   })
 
   it('使用 Skyroc 官方脚手架并透传 Expo 模板参数', async () => {
