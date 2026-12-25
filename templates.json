@@ -150,6 +150,13 @@
       "type": "github",
       "repo": "https://github.com/bingwu-templates/starter-ts",
       "ref": "main"
+    },
+    {
+      "id": "starter-vscode",
+      "name": "VS Code Extension Starter",
+      "type": "github",
+      "repo": "https://github.com/antfu/starter-vscode",
+      "ref": "main"
     }
   ],
   "cookiecutterTemplates": [

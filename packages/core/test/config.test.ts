@@ -33,6 +33,7 @@ describe('GitHub 统一模板配置', () => {
       'fastapi-langgraph-agent-production-ready-template',
       'minimal-fastapi-postgres-template',
       'starter-ts',
+      'starter-vscode',
       'cookiecutter-django',
     ])
     expect(fetchConfig).toHaveBeenCalledWith(

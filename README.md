@@ -76,6 +76,7 @@ bingwu list
 | `fastapi-langgraph-agent-production-ready-template` | GitHub     | [wassim249/fastapi-langgraph-agent-production-ready-template](https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template) |
 | `minimal-fastapi-postgres-template`                 | GitHub     | [rafsaf/minimal-fastapi-postgres-template](https://github.com/rafsaf/minimal-fastapi-postgres-template)                                       |
 | `starter-ts`                                        | GitHub     | [bingwu-templates/starter-ts](https://github.com/bingwu-templates/starter-ts)                                                                 |
+| `starter-vscode`                                    | GitHub     | [antfu/starter-vscode](https://github.com/antfu/starter-vscode)                                                                               |
 
 Electron Vite 模板运行 `pnpm dlx @quick-start/create-electron@latest <项目目录>`，保留官方的框架、TypeScript、更新插件和下载镜像选择。仓库：[alex8088/electron-vite](https://github.com/alex8088/electron-vite)。
 
@@ -101,7 +102,7 @@ Skyroc 模板运行 `pnpm dlx create-skyroc@latest <项目目录>`，默认生�
 
 Shadcn React Template 下载 [bingwu-templates/shadcn-react-template](https://github.com/bingwu-templates/shadcn-react-template) 的完整仓库源码作为项目起点，保留原始包名、许可证和其他文件，不携带 Git 历史。
 
-Shadcn Vue Admin 提供 Vue 3 管理面板，[原始仓库](https://github.com/Whbbit1999/shadcn-vue-admin)。TypeScript Library Starter 提供 TypeScript 库项目起点，[模板仓库](https://github.com/bingwu-templates/starter-ts)。两者同样下载完整仓库源码，不携带 Git 历史。
+Shadcn Vue Admin 提供 Vue 3 管理面板，[原始仓库](https://github.com/Whbbit1999/shadcn-vue-admin)。TypeScript Library Starter 提供 TypeScript 库项目起点，[模板仓库](https://github.com/bingwu-templates/starter-ts)。VS Code Extension Starter 提供 VS Code 扩展开发起点，[模板仓库](https://github.com/antfu/starter-vscode)。三者同样下载完整仓库源码，不携带 Git 历史。
 
 Pure Admin Thin 下载 [bingwu-templates/pure-admin-thin](https://github.com/bingwu-templates/pure-admin-thin) 的完整仓库源码作为项目起点，不携带 Git 历史。
 
@@ -137,6 +138,7 @@ bingwu create my-fba -t fastapi-best-architecture
 bingwu create my-agent -t fastapi-langgraph-agent-production-ready-template
 bingwu create my-api-pg -t minimal-fastapi-postgres-template
 bingwu create my-library -t starter-ts
+bingwu create my-vscode-ext -t starter-vscode
 bingwu create my-app -t electron-vite -- --template vue-ts
 bingwu create my-forge-app -t electron-forge -- --template=vite --typescript --package-manager=pnpm
 bingwu create my-skyroc-app -t skyroc -- --template expo
@@ -317,6 +319,13 @@ bingwu list
       "name": "TypeScript Library Starter",
       "type": "github",
       "repo": "https://github.com/bingwu-templates/starter-ts",
+      "ref": "main"
+    },
+    {
+      "id": "starter-vscode",
+      "name": "VS Code Extension Starter",
+      "type": "github",
+      "repo": "https://github.com/antfu/starter-vscode",
       "ref": "main"
     }
   ],
